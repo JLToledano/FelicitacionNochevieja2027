@@ -124,7 +124,9 @@ def test_todo_cabe_en_la_pantalla(pagina, ancho, alto):
 
     assert pagina.evaluate("document.documentElement.scrollWidth") == ancho
     assert pagina.locator("#retrato").bounding_box()["height"] >= 87
-    pagina.get_by_role("button", name="Jugar").click()
+    jugar = pagina.get_by_role("button", name="Jugar")
+    expect(jugar).to_be_in_viewport(ratio=1)
+    jugar.click()
     expect(pagina.locator("#contador")).to_have_text("0 / 27")
 
 

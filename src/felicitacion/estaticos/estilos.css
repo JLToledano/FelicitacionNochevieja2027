@@ -155,3 +155,17 @@ button.principal:hover {
 #frase:empty {
   visibility: hidden;
 }
+
+/* Móvil apaisado: el botón de jugar debe verse sin desplazarse. */
+@media (max-height: 480px) {
+  .pantalla {
+    gap: 0.625rem;
+    padding: 1rem;
+  }
+
+  .pantalla h1,
+  .pantalla .mensaje {
+    font-size: 1.5rem;
+    max-width: 40ch;
+  }
+}
