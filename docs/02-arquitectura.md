@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-DAS |
-| Versión | 0.1 (borrador pendiente de aprobación) |
+| Versión | 1.0 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Requisitos de partida | [FN2027-SRS, versión 1.0](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
@@ -15,6 +15,7 @@
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
+| 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en el diseño |
 
 ## 1. Introducción
 
@@ -269,4 +270,4 @@ y un iPhone reales.
 
 | Nombre | Función | Decisión | Fecha |
 |---|---|---|---|
-| José Luis | Promotor | Pendiente | |
+| José Luis | Promotor | Aprobado | 30/12/2026 |
