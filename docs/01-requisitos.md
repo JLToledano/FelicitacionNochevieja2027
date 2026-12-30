@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-SRS |
-| Versión | 0.1 (borrador pendiente de aprobación) |
+| Versión | 1.0 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Promotor | José Luis, «Pichu» |
 | Norma de referencia | ISO/IEC/IEEE 29148:2018 |
@@ -15,6 +15,7 @@
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
+| 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en los requisitos |
 
 ## 1. Introducción
 
@@ -266,4 +267,4 @@ cuando se cumplan estas condiciones:
 
 | Nombre | Función | Decisión | Fecha |
 |---|---|---|---|
-| José Luis | Promotor | Pendiente | |
+| José Luis | Promotor | Aprobado | 30/12/2026 |
