@@ -453,3 +453,52 @@ def test_se_puede_repetir_todo(pagina):
     )
     assert vacio
     assert _estado(pagina) == "juego"
+
+
+def test_no_guarda_datos(pagina):
+    """Tras un recorrido completo no queda nada guardado (RA-01)."""
+    pagina.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina, 50_000)
+
+    expect(pagina.locator("#mensaje-final")).to_be_visible()
+    assert pagina.context.cookies() == []
+    assert pagina.evaluate("localStorage.length + sessionStorage.length") == 0
+
+
+def test_contraste_de_los_textos(pagina):
+    """Los textos se leen incluso sobre un destello blanco (RU-03)."""
+    contrastes = pagina.evaluate(
+        """() => {
+          const leer = (color) => color.match(/[\\d.]+/g).map(Number);
+          const luz = (color) => {
+            const [r, g, b] = color.map((canal) => {
+              const parte = canal / 255;
+              return parte <= 0.04045
+                ? parte / 12.92
+                : ((parte + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const fondo = (elemento) => {
+            if (!elemento) return [255, 255, 255];
+            const color = getComputedStyle(elemento).backgroundColor;
+            const [r, g, b, alfa = 1] = leer(color);
+            if (alfa === 1) return [r, g, b];
+            const detras = fondo(elemento.parentElement);
+            return [r, g, b].map(
+              (canal, i) => canal * alfa + detras[i] * (1 - alfa),
+            );
+          };
+          const textos = "h1, p, button, .creditos a";
+          document.body.style.background = "#ffffff";
+          return [...document.querySelectorAll(textos)].map((uno) => {
+            const claro = luz(leer(getComputedStyle(uno).color).slice(0, 3));
+            const oscuro = luz(fondo(uno));
+            const [menor, mayor] = [claro, oscuro].sort((a, b) => a - b);
+            return [uno.id || uno.className, (mayor + 0.05) / (menor + 0.05)];
+          });
+        }"""
+    )
+
+    assert len(contrastes) >= 9
+    assert [uno for uno in contrastes if uno[1] < 4.5] == []

@@ -134,3 +134,16 @@ def test_la_pagina_cita_el_catalogo(ruta_configuracion):
     assert "HYG Database" in html
     assert "CC BY-SA 4.0" in html
     assert "El cielo de Parla a las 00:00 del 01/01/2027" in html
+
+
+def test_la_pagina_pesa_menos_de_un_megabyte(ruta_configuracion, tmp_path):
+    """Lo necesario para jugar cabe en 1 MB (RR-01)."""
+    destino = tmp_path / "dist"
+    generador.generar(cargar(ruta_configuracion), destino)
+
+    peso = sum(
+        archivo.stat().st_size
+        for archivo in destino.rglob("*")
+        if archivo.is_file() and archivo.name != generador.VISTA_PREVIA
+    )
+    assert peso < 1_000_000
