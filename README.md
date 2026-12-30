@@ -6,6 +6,14 @@ estrellado de Parla en la medianoche del 1 de enero de 2027.
 
 **Estado:** en desarrollo.
 
+## Documentación
+
+- [Manual de usuario](docs/03-manual-usuario.md): abrir, cambiar y compartir la
+  felicitación.
+- [Requisitos](docs/01-requisitos.md)
+- [Arquitectura](docs/02-arquitectura.md)
+- [Forma de trabajo](CONTRIBUTING.md)
+
 ## Créditos
 
 Las estrellas proceden de
