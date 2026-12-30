@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-DAS |
-| Versión | 1.0 (aprobada) |
+| Versión | 1.1 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Requisitos de partida | [FN2027-SRS, versión 1.0](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
@@ -16,6 +16,7 @@
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en el diseño |
+| 1.1 | 30/12/2026 | Añade la carpeta `herramientas`; el diseño no cambia |
 
 ## 1. Introducción
 
@@ -63,6 +64,7 @@ FelicitacionNochevieja2027/
 ├── config/
 │   └── felicitacion.toml    Textos, obstáculos, lugar y fecha
 ├── docs/                    Requisitos, arquitectura y manual
+├── herramientas/            Preparación del catálogo de estrellas
 ├── src/felicitacion/
 │   ├── __main__.py          Entrada del comando
 │   ├── configuracion.py     Lectura y validación
