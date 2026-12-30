@@ -1,5 +1,6 @@
 """Creación de los archivos de la página."""
 
+import json
 import shutil
 import tempfile
 from dataclasses import asdict
@@ -11,7 +12,9 @@ from jinja2 import Environment, PackageLoader, StrictUndefined
 from felicitacion.cielo import calcular_cielo, cargar_catalogo
 from felicitacion.configuracion import Configuracion
 
-ESTATICOS = Path(__file__).parent / "estaticos"
+PAQUETE = Path(__file__).parent
+ESTATICOS = PAQUETE / "estaticos"
+DIBUJOS = PAQUETE / "datos" / "dibujos.json"
 MARCA = ".felicitacion"
 
 
@@ -30,6 +33,7 @@ def datos_pagina(configuracion: Configuracion) -> dict[str, Any]:
     return {
         "textos": asdict(configuracion.textos),
         "obstaculos": [asdict(uno) for uno in configuracion.obstaculos],
+        "dibujos": json.loads(DIBUJOS.read_text(encoding="utf-8")),
         "cielo": [asdict(estrella) for estrella in estrellas],
     }
 
