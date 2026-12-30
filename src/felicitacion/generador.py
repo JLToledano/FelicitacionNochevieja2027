@@ -1,6 +1,7 @@
 """Creación de los archivos de la página."""
 
 import json
+import re
 import shutil
 import tempfile
 from dataclasses import asdict
@@ -34,6 +35,7 @@ def datos_pagina(configuracion: Configuracion) -> dict[str, Any]:
         "textos": asdict(configuracion.textos),
         "obstaculos": [asdict(uno) for uno in configuracion.obstaculos],
         "dibujos": json.loads(DIBUJOS.read_text(encoding="utf-8")),
+        "anio": str(configuracion.momento.year),
         "cielo": [asdict(estrella) for estrella in estrellas],
     }
 
@@ -54,6 +56,9 @@ def crear_html(configuracion: Configuracion) -> str:
     return entorno.get_template("index.html.j2").render(
         sitio=configuracion.sitio,
         textos=configuracion.textos,
+        frases=re.split(r"(?<=[.!?…])\s+", configuracion.textos.mensaje_final),
+        lugar=configuracion.lugar,
+        momento=configuracion.momento,
         datos=datos_pagina(configuracion),
     )
 

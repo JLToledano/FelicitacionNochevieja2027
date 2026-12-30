@@ -15,10 +15,12 @@
   <main>
     <canvas id="fondo" aria-hidden="true"></canvas>
     <canvas id="lienzo" tabindex="-1" role="img" aria-label="{{ textos.instrucciones }}"></canvas>
+    <canvas id="cielo" aria-hidden="true"></canvas>
+    <canvas id="efectos" aria-hidden="true"></canvas>
     <button id="saltar-juego" type="button">Saltar juego</button>
 
     <section class="pantalla" data-seccion="inicio">
-      <canvas id="retrato" role="img" aria-label="Pichu, con el pelo largo y rizado, gafas y ropa cómoda"></canvas>
+      <canvas id="retrato" class="retrato" role="img" aria-label="Pichu, con el pelo largo y rizado, gafas y ropa cómoda"></canvas>
       <h1>{{ textos.inicio }}</h1>
       <p>{{ textos.instrucciones }}</p>
       <button id="jugar" class="principal" type="button">Jugar</button>
@@ -29,9 +31,17 @@
       <p id="frase" role="status"></p>
     </section>
 
-    <section class="pantalla" data-seccion="final" hidden>
-      <p id="mensaje-final" class="mensaje" tabindex="-1">{{ textos.mensaje_final }}</p>
+    <section class="tarjeta" data-seccion="final" hidden>
+      <canvas class="retrato" aria-hidden="true"></canvas>
+      <p id="mensaje-final" class="mensaje" tabindex="-1">
+        {%- for frase in frases %}<span>{{ frase }}</span>{{ " " if not loop.last }}{% endfor -%}
+      </p>
       <button id="repetir" type="button">Volver a jugar</button>
+      <p class="creditos">
+        El cielo de {{ lugar.nombre }} a las {{ momento.strftime("%H:%M") }} del {{ momento.strftime("%d/%m/%Y") }}.
+        Estrellas: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener noreferrer">HYG Database</a>,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+      </p>
     </section>
   </main>
   <script id="datos" type="application/json">{{ datos | tojson }}</script>

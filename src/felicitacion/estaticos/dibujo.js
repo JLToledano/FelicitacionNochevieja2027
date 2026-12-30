@@ -8,6 +8,11 @@ const ANCHO_CIUDAD = 640;
 const ALTO_CIUDAD = 110;
 const TAMANO_LETRA = 14;
 
+/** Píxeles reales por píxel CSS, con un límite para no malgastar. */
+export function densidadPantalla() {
+  return Math.min(window.devicePixelRatio || 1, 2);
+}
+
 /** Convierte los dibujos de texto en imágenes. */
 export function prepararDibujos({ paleta, imagenes }) {
   return Object.fromEntries(
@@ -58,7 +63,7 @@ export class Escena {
 
   /** Adapta el lienzo al tamaño de la pantalla. */
   ajustar() {
-    const densidad = Math.min(window.devicePixelRatio || 1, 2);
+    const densidad = densidadPantalla();
     const ancho = window.innerWidth;
     const alto = window.innerHeight;
     const ideal = Math.min(ancho / ANCHO_VISTA, alto / ALTO_VISTA);
@@ -90,14 +95,16 @@ export class Escena {
     }
   }
 
-  /** Dibuja un instante de la partida. */
-  pintar(partida, transcurrido) {
+  /** Dibuja un instante de la partida, con Pichu o sin él. */
+  pintar(partida, transcurrido, conPichu = true) {
     this.instante += transcurrido;
     this.pintarCiudad(partida.distancia);
     const camara = partida.distancia - PICHU_X;
     this.pintarEstrellas(partida, camara);
     this.pintarObstaculos(partida, camara);
-    this.pintarPichu(partida);
+    if (conPichu) {
+      this.pintarPichu(partida);
+    }
     this.pintarTrozos(camara, transcurrido);
   }
 
@@ -198,6 +205,34 @@ export class Escena {
       imagen,
       PICHU_X - imagen.width / 2,
       partida.altura + imagen.height,
+    );
+  }
+
+  /** Dibuja a Pichu despegando, en el lienzo que se le indique. */
+  pintarVuelo(pincel, altura, tiempo) {
+    const imagen = this.dibujos.pichu_salto;
+    const { estrella } = this.dibujos;
+    const subida = 30 * tiempo + 230 * tiempo ** 2;
+    const x = PICHU_X + 34 * tiempo;
+    const arriba = this.suelo - altura - subida - imagen.height;
+    pincel.setTransform(this.escala, 0, 0, this.escala, 0, 0);
+    pincel.imageSmoothingEnabled = false;
+    for (let i = 1; i <= 7; i += 1) {
+      const atras = i * 13;
+      if (atras < subida) {
+        pincel.globalAlpha = 1 - i / 8;
+        pincel.drawImage(
+          estrella,
+          this.redondear(x - 5 - i * 2 + Math.sin(tiempo * 9 + i * 2) * 6),
+          this.redondear(arriba + imagen.height + atras - 8),
+        );
+      }
+    }
+    pincel.globalAlpha = 1;
+    pincel.drawImage(
+      imagen,
+      this.redondear(x - imagen.width / 2),
+      this.redondear(arriba),
     );
   }
 
