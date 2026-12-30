@@ -1,0 +1,151 @@
+{
+  "fuente": "U.S. Naval Observatory, Celestial Navigation Data",
+  "consulta": "https://aa.usno.navy.mil/api/celnav?date=2026-12-31&time=23:00:00&coords=40.237,-3.774",
+  "estrellas": [
+    {
+      "nombre": "Alpheratz",
+      "altura": 26.155492,
+      "acimut": 287.300944
+    },
+    {
+      "nombre": "Schedar",
+      "altura": 42.50536,
+      "acimut": 315.192936
+    },
+    {
+      "nombre": "Diphda",
+      "altura": 2.649612,
+      "acimut": 243.838786
+    },
+    {
+      "nombre": "Hamal",
+      "altura": 45.521881,
+      "acimut": 263.486989
+    },
+    {
+      "nombre": "Acamar",
+      "altura": 2.87052,
+      "acimut": 207.252437
+    },
+    {
+      "nombre": "Menkar",
+      "altura": 41.734858,
+      "acimut": 231.215715
+    },
+    {
+      "nombre": "Mirfak",
+      "altura": 66.880869,
+      "acimut": 304.906828
+    },
+    {
+      "nombre": "Aldebaran",
+      "altura": 64.057854,
+      "acimut": 207.663135
+    },
+    {
+      "nombre": "Rigel",
+      "altura": 41.530418,
+      "acimut": 183.49501
+    },
+    {
+      "nombre": "Capella",
+      "altura": 84.043684,
+      "acimut": 347.002164
+    },
+    {
+      "nombre": "Bellatrix",
+      "altura": 56.136721,
+      "acimut": 179.921948
+    },
+    {
+      "nombre": "Elnath",
+      "altura": 78.388476,
+      "acimut": 178.255578
+    },
+    {
+      "nombre": "Alnilam",
+      "altura": 48.499204,
+      "acimut": 175.781166
+    },
+    {
+      "nombre": "Betelgeuse",
+      "altura": 56.485847,
+      "acimut": 166.337105
+    },
+    {
+      "nombre": "Sirius",
+      "altura": 30.050544,
+      "acimut": 157.786971
+    },
+    {
+      "nombre": "Adhara",
+      "altura": 17.446554,
+      "acimut": 158.721366
+    },
+    {
+      "nombre": "Procyon",
+      "altura": 43.746064,
+      "acimut": 130.316952
+    },
+    {
+      "nombre": "Pollux",
+      "altura": 58.67463,
+      "acimut": 102.064753
+    },
+    {
+      "nombre": "Alphard",
+      "altura": 15.753989,
+      "acimut": 116.511946
+    },
+    {
+      "nombre": "Regulus",
+      "altura": 22.183297,
+      "acimut": 93.149566
+    },
+    {
+      "nombre": "Dubhe",
+      "altura": 36.974963,
+      "acimut": 36.360251
+    },
+    {
+      "nombre": "Denebola",
+      "altura": 4.790609,
+      "acimut": 75.14313
+    },
+    {
+      "nombre": "Alioth",
+      "altura": 21.852923,
+      "acimut": 34.098523
+    },
+    {
+      "nombre": "Alkaid",
+      "altura": 11.458964,
+      "acimut": 32.873871
+    },
+    {
+      "nombre": "Kochab",
+      "altura": 27.24481,
+      "acimut": 11.213046
+    },
+    {
+      "nombre": "Eltanin",
+      "altura": 1.965877,
+      "acimut": 355.216595
+    },
+    {
+      "nombre": "Deneb",
+      "altura": 6.187742,
+      "acimut": 327.791744
+    },
+    {
+      "nombre": "Markab",
+      "altura": 6.073305,
+      "acimut": 284.99609
+    },
+    {
+      "nombre": "Polaris",
+      "altura": 40.745679,
+      "acimut": 359.538576
+    }
+  ]
+}

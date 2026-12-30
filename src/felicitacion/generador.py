@@ -8,6 +8,7 @@ from typing import Any
 
 from jinja2 import Environment, PackageLoader, StrictUndefined
 
+from felicitacion.cielo import calcular_cielo, cargar_catalogo
 from felicitacion.configuracion import Configuracion
 
 ESTATICOS = Path(__file__).parent / "estaticos"
@@ -20,9 +21,16 @@ class DestinoError(ValueError):
 
 def datos_pagina(configuracion: Configuracion) -> dict[str, Any]:
     """Preparar los datos que recibe el JavaScript de la página."""
+    estrellas = calcular_cielo(
+        cargar_catalogo(),
+        configuracion.momento,
+        configuracion.lugar.latitud,
+        configuracion.lugar.longitud,
+    )
     return {
         "textos": asdict(configuracion.textos),
         "obstaculos": [asdict(uno) for uno in configuracion.obstaculos],
+        "cielo": [asdict(estrella) for estrella in estrellas],
     }
 
 
@@ -36,6 +44,7 @@ def crear_html(configuracion: Configuracion) -> str:
     )
     entorno.policies["json.dumps_kwargs"] = {
         "ensure_ascii": False,
+        "separators": (",", ":"),
         "sort_keys": True,
     }
     return entorno.get_template("index.html.j2").render(
