@@ -3,20 +3,6 @@
 const LADO_BLOQUE = 12;
 const VIAJE = 0.6;
 
-// Cifras de 5 por 7 puntos; cada almohadilla es una estrella.
-const CIFRAS = [
-  ".###.|#...#|#...#|#...#|#...#|#...#|.###.",
-  "..#..|.##..|..#..|..#..|..#..|..#..|.###.",
-  ".###.|#...#|....#|...#.|..#..|.#...|#####",
-  "####.|....#|....#|.###.|....#|....#|####.",
-  "...#.|..##.|.#.#.|#..#.|#####|...#.|...#.",
-  "#####|#....|####.|....#|....#|#...#|.###.",
-  ".###.|#....|#....|####.|#...#|#...#|.###.",
-  "#####|....#|...#.|..#..|..#..|.#...|.#...",
-  ".###.|#...#|#...#|.###.|#...#|#...#|.###.",
-  ".###.|#...#|#...#|.####|....#|....#|.###.",
-];
-
 /** Las pantallas muy anchas ponen el número a un lado de Orión. */
 export function esApaisada(ancho, alto) {
   return ancho >= alto * 1.5;
@@ -152,12 +138,12 @@ export class Cielo {
 
 /** Número escrito con las estrellas del juego. */
 export class Numero {
-  constructor(texto, imagen, suave) {
+  constructor(texto, cifras, imagen, suave) {
     this.imagen = imagen;
     this.suave = suave;
     this.columnas = texto.length * 6 - 1;
     this.puntos = [...texto].flatMap((cifra, posicion) =>
-      CIFRAS[Number(cifra)].split("|").flatMap((fila, y) =>
+      cifras[Number(cifra)].flatMap((fila, y) =>
         [...fila].flatMap((punto, x) =>
           punto === "#"
             ? [

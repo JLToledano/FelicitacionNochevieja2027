@@ -31,7 +31,12 @@ const escena = new Escena(
 const efectos = buscar("efectos");
 const suave = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cielo = new Cielo(buscar("cielo"), datos.cielo, suave);
-const numero = new Numero(datos.anio, dibujos.estrella, suave);
+const numero = new Numero(
+  datos.anio,
+  datos.dibujos.cifras,
+  dibujos.estrella,
+  suave,
+);
 const fuegos = new Fuegos(suave);
 
 let estado = "inicio";

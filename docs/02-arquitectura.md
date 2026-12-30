@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-DAS |
-| Versión | 1.2 (aprobada) |
+| Versión | 1.3 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Requisitos de partida | [FN2027-SRS, versión 1.0](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
@@ -18,6 +18,7 @@
 | 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en el diseño |
 | 1.1 | 30/12/2026 | Añade la carpeta `herramientas`; el diseño no cambia |
 | 1.2 | 30/12/2026 | Concreta el formato de los dibujos pixelados |
+| 1.3 | 30/12/2026 | Las cifras del año se comparten entre el cielo y la vista previa; el diseño no cambia |
 
 ## 1. Introducción
 
@@ -86,7 +87,7 @@ FelicitacionNochevieja2027/
 |---|---|---|
 | `configuracion` | Leer el TOML, validarlo y devolver objetos inmutables | Biblioteca estándar |
 | `cielo` | Convertir el catálogo en estrellas situadas en el encuadre | Biblioteca estándar |
-| `vista_previa` | Dibujar la imagen de 1200 × 630 píxeles | Pillow, `configuracion` |
+| `vista_previa` | Dibujar la imagen de 1200 × 630 píxeles | Pillow, `cielo` |
 | `generador` | Coordinar los módulos y escribir los archivos | Jinja2 y los tres anteriores |
 | `__main__` | Leer los argumentos y mostrar errores comprensibles | `generador` |
 
@@ -160,7 +161,7 @@ El generador incluye un único bloque JSON dentro del HTML:
 {
   "textos": {"mensaje_final": "Feliz año nuevo 2027. Por mantener todo en pie."},
   "obstaculos": [{"texto": "Ensayo", "dibujo": "libretos", "frase": "..."}],
-  "dibujos": {"paleta": {"h": "#5b3418"}, "imagenes": {"taza": ["..ll.."]}},
+  "dibujos": {"paleta": {"h": "#5b3418"}, "imagenes": {"taza": ["..ll.."]}, "cifras": [[".###."]]},
   "cielo": [{"x": 0.0, "y": 0.12, "magnitud": 0.5}]
 }
 ```
@@ -169,7 +170,8 @@ El generador incluye un único bloque JSON dentro del HTML:
 El navegador solo las escala al tamaño de la pantalla.
 
 Cada dibujo es una lista de filas de texto: una letra es un píxel de la paleta y
-el punto, un píxel transparente.
+el punto, un píxel transparente. `cifras` contiene los números del 0 al 9, que
+usan tanto el cielo de la página como la imagen de vista previa.
 
 ### 5.3 Cálculo del cielo
 

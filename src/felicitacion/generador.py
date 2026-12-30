@@ -7,34 +7,49 @@ import tempfile
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import urljoin
 
 from jinja2 import Environment, PackageLoader, StrictUndefined
 
-from felicitacion.cielo import calcular_cielo, cargar_catalogo
+from felicitacion.cielo import Punto, calcular_cielo, cargar_catalogo
 from felicitacion.configuracion import Configuracion
+from felicitacion.vista_previa import MEDIDAS, crear_vista_previa
 
 PAQUETE = Path(__file__).parent
 ESTATICOS = PAQUETE / "estaticos"
 DIBUJOS = PAQUETE / "datos" / "dibujos.json"
 MARCA = ".felicitacion"
+VISTA_PREVIA = "vista-previa.png"
 
 
 class DestinoError(ValueError):
     """Indica que no es seguro reemplazar la carpeta de destino."""
 
 
-def datos_pagina(configuracion: Configuracion) -> dict[str, Any]:
-    """Preparar los datos que recibe el JavaScript de la página."""
-    estrellas = calcular_cielo(
+def _calcular_estrellas(
+    configuracion: Configuracion,
+) -> list[Punto]:
+    """Calcular el cielo del lugar y la fecha elegidos."""
+    return calcular_cielo(
         cargar_catalogo(),
         configuracion.momento,
         configuracion.lugar.latitud,
         configuracion.lugar.longitud,
     )
+
+
+def _leer_dibujos() -> dict[str, Any]:
+    """Leer la paleta, los dibujos y las cifras."""
+    return json.loads(DIBUJOS.read_text(encoding="utf-8"))
+
+
+def datos_pagina(configuracion: Configuracion) -> dict[str, Any]:
+    """Preparar los datos que recibe el JavaScript de la página."""
+    estrellas = _calcular_estrellas(configuracion)
     return {
         "textos": asdict(configuracion.textos),
         "obstaculos": [asdict(uno) for uno in configuracion.obstaculos],
-        "dibujos": json.loads(DIBUJOS.read_text(encoding="utf-8")),
+        "dibujos": _leer_dibujos(),
         "anio": str(configuracion.momento.year),
         "cielo": [asdict(estrella) for estrella in estrellas],
     }
@@ -59,6 +74,12 @@ def crear_html(configuracion: Configuracion) -> str:
         frases=re.split(r"(?<=[.!?…])\s+", configuracion.textos.mensaje_final),
         lugar=configuracion.lugar,
         momento=configuracion.momento,
+        vista_previa={
+            # WhatsApp solo acepta direcciones completas.
+            "url": urljoin(configuracion.sitio.url, VISTA_PREVIA),
+            "ancho": MEDIDAS[0],
+            "alto": MEDIDAS[1],
+        },
         datos=datos_pagina(configuracion),
     )
 
@@ -78,6 +99,11 @@ def generar(configuracion: Configuracion, destino: Path) -> None:
         (nueva / "index.html").write_text(
             crear_html(configuracion), encoding="utf-8", newline="\n"
         )
+        crear_vista_previa(
+            configuracion.momento.year,
+            _leer_dibujos(),
+            _calcular_estrellas(configuracion),
+        ).save(nueva / VISTA_PREVIA, optimize=True)
         (nueva / MARCA).touch()
         if destino.exists():
             anterior = Path(temporal) / "anterior"

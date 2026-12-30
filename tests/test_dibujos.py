@@ -40,3 +40,11 @@ def test_el_muro_es_el_ultimo_y_el_mayor(ruta_configuracion):
     assert obstaculos[-1].dibujo == "muro"
     assert max(areas) == areas[-1]
     assert areas.count(areas[-1]) == 1
+
+
+def test_cifras_bien_formadas():
+    """Hay diez cifras de cinco por siete puntos."""
+    assert len(DATOS["cifras"]) == 10
+    for cifra in DATOS["cifras"]:
+        assert [len(fila) for fila in cifra] == [5] * 7
+        assert set("".join(cifra)) == {"#", "."}
