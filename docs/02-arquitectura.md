@@ -184,7 +184,7 @@ independiente.
 ## 6. Vista de despliegue
 
 ```mermaid
-flowchart LR
+flowchart TD
     F[feature/*] -->|Pull request| V{ruff y pytest}
     V -->|Correcto| DEV[develop]
     DEV --> R[release/1.0.0]
