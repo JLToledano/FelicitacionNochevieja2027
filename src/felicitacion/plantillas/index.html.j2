@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>{{ sitio.titulo }}</title>
+  <meta name="description" content="{{ sitio.descripcion }}">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estaticos/estilos.css">
+</head>
+<body>
+  <main>
+    <h1>{{ textos.inicio }}</h1>
+    <p>{{ textos.instrucciones }}</p>
+  </main>
+  <script id="datos" type="application/json">{{ datos | tojson }}</script>
+  <script type="module" src="estaticos/principal.js"></script>
+</body>
+</html>
