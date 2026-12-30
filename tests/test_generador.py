@@ -125,3 +125,12 @@ def test_error_de_configuracion_en_la_consola(tmp_path, capsys):
     assert codigo == 1
     assert "Error en la configuración" in capsys.readouterr().err
     assert not destino.exists()
+
+
+def test_la_pagina_cita_el_catalogo(ruta_configuracion):
+    """La licencia de las estrellas exige citar su procedencia."""
+    html = generador.crear_html(cargar(ruta_configuracion))
+
+    assert "HYG Database" in html
+    assert "CC BY-SA 4.0" in html
+    assert "El cielo de Parla a las 00:00 del 01/01/2027" in html

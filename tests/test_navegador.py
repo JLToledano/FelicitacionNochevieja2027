@@ -14,6 +14,7 @@ from felicitacion.generador import generar
 pytestmark = pytest.mark.navegador
 
 MOVIL = {"width": 360, "height": 640}
+MENSAJE = "Feliz año nuevo 2027. Por mantener todo en pie."
 # Instante, en milisegundos, del salto perfecto del primer obstáculo.
 PRIMER_SALTO = 4050
 
@@ -100,6 +101,10 @@ def pagina(navegador, direccion):
 
 def _adelantar(pagina, milisegundos):
     pagina.evaluate("(tiempo) => adelantar(tiempo)", milisegundos)
+
+
+def _estado(pagina):
+    return pagina.evaluate("document.body.dataset.estado")
 
 
 def _simular(pagina, codigo):
@@ -253,12 +258,11 @@ def test_al_chocar_aparece_la_frase(pagina):
 def test_recorrido_completo(pagina):
     """Tras la partida aparece el mensaje y se puede repetir."""
     pagina.get_by_role("button", name="Jugar").click()
-    _adelantar(pagina, 42_000)
+    _adelantar(pagina, 50_000)
 
     expect(pagina.locator("#mensaje-final")).to_be_visible()
-    expect(pagina.locator("#mensaje-final")).to_have_text(
-        "Feliz año nuevo 2027. Por mantener todo en pie."
-    )
+    expect(pagina.locator("#mensaje-final")).to_have_text(MENSAJE)
+    expect(pagina.locator("#mensaje-final")).to_be_focused()
 
     pagina.get_by_role("button", name="Volver a jugar").click()
     expect(pagina.get_by_role("button", name="Jugar")).to_be_visible()
@@ -273,5 +277,179 @@ def test_saltar_el_juego(pagina, espera):
 
     pagina.get_by_role("button", name="Saltar juego").click()
 
+    assert _estado(pagina) == "cielo"
+    _adelantar(pagina, 3000)
     expect(pagina.locator("#mensaje-final")).to_be_visible()
     expect(pagina.locator("#contador")).to_be_hidden()
+
+
+def test_transicion_en_menos_de_cuatro_segundos(pagina):
+    """Tras el muro, el paisaje se convierte en el cielo (RF-12)."""
+    pagina.get_by_role("button", name="Jugar").click()
+
+    resultado = pagina.evaluate(
+        """() => {
+          const opacos = () => {
+            const lienzo = document.getElementById("cielo");
+            const { width, height } = lienzo;
+            const { data } = lienzo
+              .getContext("2d")
+              .getImageData(0, 0, width, height);
+            let suma = 0;
+            for (let i = 3; i < data.length; i += 4) suma += data[i] === 255;
+            return suma / (width * height);
+          };
+          const hasta = (estado) => {
+            let tiempo = 0;
+            while (document.body.dataset.estado !== estado && tiempo < 60) {
+              adelantar(16);
+              tiempo += 1 / 60;
+            }
+            return tiempo;
+          };
+          hasta("transicion");
+          const antes = opacos();
+          adelantar(2000);
+          const durante = opacos();
+          const duracion = 2 + hasta("cielo");
+          return { antes, durante, despues: opacos(), duracion };
+        }"""
+    )
+
+    assert resultado["antes"] == 0
+    assert 0.1 < resultado["durante"] < 0.9
+    assert resultado["despues"] == 1
+    assert resultado["duracion"] <= 4
+
+
+def test_el_cielo_dibuja_cada_estrella(pagina):
+    """Hay un punto brillante donde va cada estrella (RF-14)."""
+    pagina.get_by_role("button", name="Saltar juego").click()
+
+    apagadas = pagina.evaluate(
+        """() => {
+          const { cielo } = JSON.parse(
+            document.getElementById("datos").textContent,
+          );
+          const lienzo = document.getElementById("cielo");
+          const pincel = lienzo.getContext("2d");
+          const { width, height } = lienzo;
+          return cielo.filter(({ x, y, magnitud }) => {
+            const px = Math.round(width / 2 + (x * height) / 2) - 1;
+            const py = Math.round(height / 2 - (y * height) / 2) - 1;
+            if (magnitud > 4.5 || px < 1 || py < 1) return false;
+            if (px > width - 4 || py > height - 4) return false;
+            const { data } = pincel.getImageData(px, py, 3, 3);
+            return Math.max(...data.filter((_, i) => i % 4 === 0)) < 80;
+          }).length;
+        }"""
+    )
+
+    assert apagadas == 0
+
+
+@pytest.mark.parametrize(
+    ("ancho", "alto"), [(360, 640), (430, 932), (740, 360), (1280, 720)]
+)
+def test_las_estrellas_forman_el_anio(pagina, ancho, alto):
+    """Aparece «2027» sin haber recogido nada y sin taparse (RF-16)."""
+    pagina.set_viewport_size({"width": ancho, "height": alto})
+    pagina.get_by_role("button", name="Saltar juego").click()
+    # Justo antes de los fuegos solo están las estrellas del número.
+    _adelantar(pagina, 2780)
+
+    dorado = pagina.evaluate(
+        """() => {
+          const lienzo = document.getElementById("efectos");
+          const { width, height } = lienzo;
+          const { data } = lienzo
+            .getContext("2d")
+            .getImageData(0, 0, width, height);
+          const caja = [width, height, 0, 0];
+          for (let i = 0; i < data.length; i += 4) {
+            const dorado =
+              data[i] > 230 && data[i + 1] > 180 && data[i + 2] < 100;
+            if (!dorado || data[i + 3] < 250) continue;
+            const x = (i / 4) % width;
+            const y = Math.floor(i / 4 / width);
+            caja[0] = Math.min(caja[0], x);
+            caja[1] = Math.min(caja[1], y);
+            caja[2] = Math.max(caja[2], x);
+            caja[3] = Math.max(caja[3], y);
+          }
+          return caja;
+        }"""
+    )
+    izquierda, arriba, derecha, abajo = dorado
+    assert 0 <= izquierda < derecha <= ancho
+    assert 0 <= arriba < abajo <= alto
+    # 23 columnas por 7 filas: es más ancho que alto.
+    assert 2.5 < (derecha - izquierda) / (abajo - arriba) < 4.5
+
+    _adelantar(pagina, 200)
+    tarjeta = pagina.locator(".tarjeta")
+    expect(tarjeta).to_be_in_viewport(ratio=1)
+    expect(tarjeta.locator(".retrato")).to_be_in_viewport(ratio=1)
+    caja = tarjeta.bounding_box()
+    assert abajo < caja["y"] or derecha < caja["x"]
+
+
+@pytest.mark.parametrize("suave", ["false", "true"])
+def test_los_fuegos_no_deslumbran(pagina, suave):
+    """Nunca hay más de tres estallidos en un segundo (RU-04)."""
+    estallidos = pagina.evaluate(
+        f"""async () => {{
+          const {{ Fuegos }} = await import(
+            new URL("estaticos/fuegos.js", location)
+          );
+          const fuegos = new Fuegos({suave});
+          const momentos = [];
+          for (let t = 0; t < 40; t += 1 / 60) {{
+            const cuantos = fuegos.avanzar(1 / 60);
+            for (let i = 0; i < cuantos; i++) momentos.push(t);
+          }}
+          return momentos;
+        }}"""
+    )
+
+    assert len(estallidos) >= 10
+    for momento in estallidos:
+        en_un_segundo = [
+            uno for uno in estallidos if momento <= uno < momento + 1
+        ]
+        assert len(en_un_segundo) <= 3
+
+
+def test_movimiento_reducido(navegador, direccion):
+    """Con movimiento reducido también se llega al mensaje (RU-05)."""
+    contexto = navegador.new_context(viewport=MOVIL, reduced_motion="reduce")
+    pagina = contexto.new_page()
+    pagina.add_init_script(RELOJ)
+    pagina.goto(direccion)
+    pagina.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina, 50_000)
+
+    expect(pagina.locator("#mensaje-final")).to_have_text(MENSAJE)
+    contexto.close()
+
+
+def test_se_puede_repetir_todo(pagina):
+    """Al volver al inicio desaparece el cielo y se juega de nuevo."""
+    pagina.get_by_role("button", name="Saltar juego").click()
+    _adelantar(pagina, 5000)
+    pagina.get_by_role("button", name="Volver a jugar").click()
+    pagina.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina, 1000)
+
+    vacio = pagina.evaluate(
+        """["cielo", "efectos"].every((id) => {
+          const lienzo = document.getElementById(id);
+          const { width, height } = lienzo;
+          return lienzo
+            .getContext("2d")
+            .getImageData(0, 0, width, height)
+            .data.every((valor) => valor === 0);
+        })"""
+    )
+    assert vacio
+    assert _estado(pagina) == "juego"
