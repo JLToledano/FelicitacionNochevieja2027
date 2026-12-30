@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-DAS |
-| Versión | 1.1 (aprobada) |
+| Versión | 1.2 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Requisitos de partida | [FN2027-SRS, versión 1.0](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
@@ -17,6 +17,7 @@
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en el diseño |
 | 1.1 | 30/12/2026 | Añade la carpeta `herramientas`; el diseño no cambia |
+| 1.2 | 30/12/2026 | Concreta el formato de los dibujos pixelados |
 
 ## 1. Introducción
 
@@ -159,13 +160,16 @@ El generador incluye un único bloque JSON dentro del HTML:
 {
   "textos": {"mensaje_final": "Feliz año nuevo 2027. Por mantener todo en pie."},
   "obstaculos": [{"texto": "Ensayo", "dibujo": "libretos", "frase": "..."}],
-  "dibujos": {"pichu": {"paleta": [], "fotogramas": []}},
+  "dibujos": {"paleta": {"h": "#5b3418"}, "imagenes": {"taza": ["..ll.."]}},
   "cielo": [{"x": 0.0, "y": 0.12, "magnitud": 0.5}]
 }
 ```
 
 `x` e `y` son posiciones ya proyectadas, con el centro del encuadre en el origen.
 El navegador solo las escala al tamaño de la pantalla.
+
+Cada dibujo es una lista de filas de texto: una letra es un píxel de la paleta y
+el punto, un píxel transparente.
 
 ### 5.3 Cálculo del cielo
 

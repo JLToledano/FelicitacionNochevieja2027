@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0b1030">
   <title>{{ sitio.titulo }}</title>
   <meta name="description" content="{{ sitio.descripcion }}">
   <link rel="icon" href="data:,">
@@ -12,8 +13,26 @@
 </head>
 <body>
   <main>
-    <h1>{{ textos.inicio }}</h1>
-    <p>{{ textos.instrucciones }}</p>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <canvas id="lienzo" tabindex="-1" role="img" aria-label="{{ textos.instrucciones }}"></canvas>
+    <button id="saltar-juego" type="button">Saltar juego</button>
+
+    <section class="pantalla" data-seccion="inicio">
+      <canvas id="retrato" role="img" aria-label="Pichu, con el pelo largo y rizado, gafas y ropa cómoda"></canvas>
+      <h1>{{ textos.inicio }}</h1>
+      <p>{{ textos.instrucciones }}</p>
+      <button id="jugar" class="principal" type="button">Jugar</button>
+    </section>
+
+    <section data-seccion="juego" hidden>
+      <p class="marcador"><span id="contador"></span></p>
+      <p id="frase" role="status"></p>
+    </section>
+
+    <section class="pantalla" data-seccion="final" hidden>
+      <p id="mensaje-final" class="mensaje" tabindex="-1">{{ textos.mensaje_final }}</p>
+      <button id="repetir" type="button">Volver a jugar</button>
+    </section>
   </main>
   <script id="datos" type="application/json">{{ datos | tojson }}</script>
   <script type="module" src="estaticos/principal.js"></script>
