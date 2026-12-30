@@ -42,6 +42,7 @@ def test_los_datos_llegan_intactos(ruta_configuracion):
     )
     assert len(datos["obstaculos"]) == 6
     assert datos["obstaculos"][-1]["dibujo"] == "muro"
+    assert set(datos["cielo"][0]) == {"x", "y", "magnitud"}
 
 
 def test_los_textos_se_escapan(datos):
