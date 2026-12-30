@@ -5,9 +5,16 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-MU |
-| Versión | 0.1 (pendiente de aprobación) |
+| Versión | 1.0 (aprobada) |
 | Fecha | 30 de diciembre de 2026 |
 | Versión del programa | 1.0.0, en desarrollo |
+
+**Historial de cambios**
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 0.1 | 30/12/2026 | Primera redacción |
+| 1.0 | 30/12/2026 | Aprobación de José Luis, sin cambios en el contenido |
 
 Este manual tiene dos partes:
 
