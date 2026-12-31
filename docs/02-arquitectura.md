@@ -205,9 +205,9 @@ flowchart TD
 ```
 
 - **Comprobaciones:** se ejecutan en cada pull request.
-- **Publicación:** solo se ejecuta desde `master`. Hasta la autorización no existe
-  una dirección pública.
-- **Dirección prevista:**
+- **Publicación:** `publicar.yml` genera la página y la publica cada vez que cambia
+  `master`, lo que exige la autorización de José Luis.
+- **Dirección:**
   `https://jltoledano.github.io/FelicitacionNochevieja2027/`. Como la página no
   está en la raíz del dominio, sus archivos se enlazan con rutas relativas. La
   imagen de vista previa necesita una dirección absoluta, que sale de la
