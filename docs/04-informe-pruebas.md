@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-IP |
-| Versión del documento | 1.1, con las comprobaciones posteriores a la publicación |
+| Versión del documento | 1.2, con las comprobaciones posteriores a la publicación |
 | Versión probada | 1.0.0 |
 | Fecha | 31 de diciembre de 2026 |
 | Requisitos | [FN2027-SRS, versión 1.2](01-requisitos.md) |
@@ -47,7 +47,7 @@ completo. En toda la partida hubo una sola pausa visible, de 67 milisegundos.
 | RF-02 a RF-11 | Pruebas en navegador; recorridos en el Android; inspección de Pichu | Correcto |
 | RF-12, RF-16 a RF-19 | Pruebas en navegador; la transición dura 3,4 segundos | Correcto |
 | RF-13 a RF-15 | 29 estrellas comparadas con el Observatorio Naval de EE. UU.: diferencia máxima de 0,06° | Correcto |
-| RF-20 | Etiquetas e imagen de 1200 × 630 píxeles | Correcto; falta verla en WhatsApp |
+| RF-20 | Etiquetas e imagen de 1200 × 630 píxeles; José Luis ha confirmado la vista previa en WhatsApp | Correcto |
 | RF-21 a RF-23 | Pruebas del generador y manual seguido en una copia limpia | Correcto |
 | RF-24 a RF-26 | Notas registradas con un sintetizador simulado; partida con sonido en el Android | Correcto |
 | RR-01 | Peso sin la vista previa: menos de 100 KB, con un límite de 1 MB | Correcto |
@@ -62,12 +62,10 @@ completo. En toda la partida hubo una sola pausa visible, de 67 milisegundos.
 | RA-03 | Inspección. La dirección pública contiene además el usuario de GitHub, `jltoledano` | Correcto, con esa salvedad |
 | RA-04 | Cobertura del 98,67 % | Correcto |
 | RI-01 | Android con Chrome 159: correcto. No se han probado la versión anterior de Chrome ni Safari en un iPhone | **Parcial** |
-| RF-01, RI-02 | Partida completa en el enlace público con Chromium y WebKit; HTTPS obligatorio | Correcto |
+| RF-01, RI-02 | Partida completa en el enlace público con Chromium y WebKit; HTTPS obligatorio; enlace confirmado por José Luis | Correcto |
 
 ## 5. Pendiente
 
-1. Abrir el enlace público en un iPhone, con sonido, antes de enviarlo a los
-   grupos.
-2. Comprobar la vista previa en un chat propio de WhatsApp.
+- Abrir el enlace público en un iPhone real, con sonido.
 
 Si falla algo, se corrige en una rama `hotfix/*`.
