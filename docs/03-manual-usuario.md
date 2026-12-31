@@ -5,8 +5,8 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-MU |
-| Versión | 1.0 (aprobada) |
-| Fecha | 30 de diciembre de 2026 |
+| Versión | 1.1 |
+| Fecha | 31 de diciembre de 2026 |
 | Versión del programa | 1.0.0, en desarrollo |
 
 **Historial de cambios**
@@ -15,6 +15,7 @@
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación de José Luis, sin cambios en el contenido |
+| 1.1 | 31/12/2026 | Explica la música, los efectos y el botón de sonido |
 
 Este manual tiene dos partes:
 
@@ -59,6 +60,9 @@ corriendo. También se llega al final sin saltar ni una vez.
 | «Jugar» | Empieza la partida |
 | «Saltar juego» | Va directamente al cielo y al mensaje |
 | «Volver a jugar» | Regresa a la pantalla de inicio |
+| Altavoz | Silencia o reactiva la música y los efectos |
+
+El sonido empieza al pulsar «Jugar» o «Saltar juego», nunca al abrir el enlace.
 
 ### 1.5 El cielo del final
 
@@ -71,7 +75,7 @@ son el cinturón. Las estrellas doradas que forman «2027» son un adorno.
 - Si el dispositivo tiene activada la opción de reducir el movimiento, la
   transición y los fuegos artificiales son más suaves.
 - Los lectores de pantalla pueden leer el mensaje final.
-- La felicitación no tiene sonido.
+- Se puede jugar sin sonido: todo lo importante aparece también en la pantalla.
 - La página no usa cookies ni recoge datos de quien la abre. GitHub, que la
   aloja, puede registrar la dirección IP de las visitas por seguridad.
 
@@ -81,6 +85,7 @@ son el cinturón. Las estrellas doradas que forman «2027» son un adorno.
 |---|---|
 | La pantalla se queda en blanco u oscura | Recarga la página y comprueba la conexión |
 | Sigue sin verse | Copia el enlace y ábrelo en Chrome o Safari, actualizados |
+| No se oye nada | Sube el volumen, comprueba que el altavoz no esté tachado y desactiva el modo silencio del móvil |
 | El juego va a tirones | Cierra otras aplicaciones o pulsa «Saltar juego» |
 | La barra espaciadora no salta | Haz clic una vez en el juego y vuelve a probar |
 

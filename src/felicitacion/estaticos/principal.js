@@ -4,6 +4,7 @@ import { Cielo, Numero } from "./cielo.js";
 import { Escena, densidadPantalla, prepararDibujos } from "./dibujo.js";
 import { Fuegos } from "./fuegos.js";
 import { PASO, avanzar, crearPartida, saltar } from "./partida.js";
+import { Sonido } from "./sonido.js";
 
 const TECLAS_SALTO = new Set(["Space", "ArrowUp"]);
 // Una pausa larga, como cambiar de aplicación, no adelanta la partida.
@@ -38,6 +39,8 @@ const numero = new Numero(
   suave,
 );
 const fuegos = new Fuegos(suave);
+const sonido = new Sonido();
+const botonesSonido = document.querySelectorAll(".sonido");
 
 let estado = "inicio";
 let tiempoEstado = 0;
@@ -52,7 +55,8 @@ function cambiarEstado(nuevo) {
   for (const seccion of document.querySelectorAll("[data-seccion]")) {
     seccion.hidden = seccion.dataset.seccion !== nuevo;
   }
-  buscar("saltar-juego").hidden = !["inicio", "juego"].includes(nuevo);
+  buscar("controles").hidden = ["cielo", "final"].includes(nuevo);
+  buscar("saltar-juego").hidden = nuevo === "transicion";
 }
 
 function jugar() {
@@ -154,14 +158,41 @@ function ajustar() {
   efectos.height = lienzo.height;
 }
 
+/** Avanza la partida un paso y hace sonar lo que ocurra en él. */
+function avanzarConSonido() {
+  const { altura, recogidas, estado: antes } = partida;
+  avanzar(partida);
+  if (altura === 0 && partida.altura > 0) {
+    sonido.salto();
+  }
+  if (partida.recogidas > recogidas) {
+    sonido.estrella();
+  }
+  if (antes === "corriendo" && partida.estado === "tropiezo") {
+    sonido.choque();
+  }
+}
+
+function alternarSonido() {
+  const activo = sonido.alternar();
+  for (const boton of botonesSonido) {
+    boton.setAttribute("aria-pressed", activo);
+  }
+  if (estado === "juego") {
+    // La barra espaciadora debe volver a servir para saltar.
+    lienzo.focus();
+  }
+}
+
 function animar(ahora) {
   const transcurrido = Math.min((ahora - anterior) / 1000, PAUSA_MAXIMA);
   anterior = ahora;
   tiempoEstado += transcurrido;
+  sonido.actualizar();
   if (estado === "juego") {
     pendiente += transcurrido;
     while (pendiente >= PASO) {
-      avanzar(partida);
+      avanzarConSonido();
       pendiente -= PASO;
     }
     actualizarTextos();
@@ -190,8 +221,25 @@ function pintarRetratos() {
   }
 }
 
-buscar("jugar").addEventListener("click", jugar);
-buscar("saltar-juego").addEventListener("click", mostrarCielo);
+buscar("jugar").addEventListener("click", () => {
+  sonido.despertar();
+  jugar();
+});
+buscar("saltar-juego").addEventListener("click", () => {
+  sonido.despertar();
+  mostrarCielo();
+});
+for (const boton of botonesSonido) {
+  boton.addEventListener("click", alternarSonido);
+}
+document.addEventListener("click", () => sonido.reanudar());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    sonido.pausar();
+  } else {
+    sonido.reanudar();
+  }
+});
 buscar("repetir").addEventListener("click", volverAlInicio);
 lienzo.addEventListener("pointerdown", () => {
   if (estado === "juego") {

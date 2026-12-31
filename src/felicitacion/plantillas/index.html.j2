@@ -1,3 +1,10 @@
+{% macro boton_sonido() %}<button class="sonido" type="button" aria-label="Sonido" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="altavoz" d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="ondas" d="M15.5 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/>
+          <path class="silencio" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+        </svg>
+      </button>{% endmacro -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -20,6 +27,8 @@
   <meta property="og:image:height" content="{{ vista_previa.alto }}">
   <meta property="og:image:alt" content="Pichu salta de noche bajo un {{ momento.year }} de estrellas">
   <meta name="twitter:card" content="summary_large_image">
+  {# La licencia de las estrellas obliga a citar su procedencia. #}
+  <link rel="license" href="estaticos/creditos.txt">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estaticos/estilos.css">
 </head>
@@ -29,7 +38,10 @@
     <canvas id="lienzo" tabindex="-1" role="img" aria-label="{{ textos.instrucciones }}"></canvas>
     <canvas id="cielo" aria-hidden="true"></canvas>
     <canvas id="efectos" aria-hidden="true"></canvas>
-    <button id="saltar-juego" type="button">Saltar juego</button>
+    <div id="controles">
+      {{ boton_sonido() }}
+      <button id="saltar-juego" type="button">Saltar juego</button>
+    </div>
 
     <section class="pantalla" data-seccion="inicio">
       <canvas id="retrato" class="retrato" role="img" aria-label="Pichu, con el pelo largo y rizado, gafas y ropa cómoda"></canvas>
@@ -48,11 +60,10 @@
       <p id="mensaje-final" class="mensaje" tabindex="-1">
         {%- for frase in frases %}<span>{{ frase }}</span>{{ " " if not loop.last }}{% endfor -%}
       </p>
+      {{ boton_sonido() }}
       <button id="repetir" type="button">Volver a jugar</button>
-      <p class="creditos">
+      <p class="lugar">
         El cielo de {{ lugar.nombre }} a las {{ momento.strftime("%H:%M") }} del {{ momento.strftime("%d/%m/%Y") }}.
-        Estrellas: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener noreferrer">HYG Database</a>,
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
       </p>
     </section>
   </main>

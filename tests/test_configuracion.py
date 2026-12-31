@@ -17,7 +17,7 @@ def test_configuracion_real_cumple_los_requisitos(ruta_configuracion):
         "Café",
         "Trabajo",
         "Actuación",
-        "Falta de apoyo a la Educación Pública",
+        "Falta de apoyo a la EP",
     ]
     assert configuracion.textos.mensaje_final == (
         "Feliz año nuevo 2027. Por mantener todo en pie."

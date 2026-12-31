@@ -5,9 +5,9 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-DAS |
-| Versión | 1.3 (aprobada) |
-| Fecha | 30 de diciembre de 2026 |
-| Requisitos de partida | [FN2027-SRS, versión 1.0](01-requisitos.md) |
+| Versión | 1.4 |
+| Fecha | 31 de diciembre de 2026 |
+| Requisitos de partida | [FN2027-SRS, versión 1.2](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
 
 **Historial de cambios**
@@ -19,6 +19,7 @@
 | 1.1 | 30/12/2026 | Añade la carpeta `herramientas`; el diseño no cambia |
 | 1.2 | 30/12/2026 | Concreta el formato de los dibujos pixelados |
 | 1.3 | 30/12/2026 | Las cifras del año se comparten entre el cielo y la vista previa; el diseño no cambia |
+| 1.4 | 31/12/2026 | Añade el módulo `sonido.js` y traslada el crédito de las estrellas a un archivo |
 
 ## 1. Introducción
 
@@ -103,6 +104,7 @@ escribe archivos: recibe valores y devuelve valores.
 | `dibujo.js` | Pintar a Pichu, los obstáculos y el paisaje en el lienzo |
 | `cielo.js` | Transición, estrellas y formación de «2027» |
 | `fuegos.js` | Fuegos artificiales |
+| `sonido.js` | Música, efectos y silencio, creados con el sintetizador del navegador |
 
 ## 4. Vista de ejecución
 
@@ -219,6 +221,8 @@ flowchart TD
 | Privacidad | Sin cookies, almacenamiento, seguimiento ni recursos de otros dominios |
 | Seguridad | Textos escapados al generar el HTML y política de contenido que bloquea orígenes externos |
 | Accesibilidad | Botones y mensaje final en HTML, no dibujados en el lienzo; destellos limitados; respeto de la opción de reducir el movimiento |
+| Sonido | Sin archivos de audio; empieza al pulsar un botón, se puede silenciar y, si falla, el juego continúa |
+| Licencias | `estaticos/creditos.txt`, enlazado desde la cabecera de la página, cita el catálogo de estrellas |
 | Errores | El generador indica el campo incorrecto y no sustituye la última página válida |
 
 ## 8. Estrategia de pruebas
@@ -269,6 +273,7 @@ y un iPhone reales.
 | `dibujo.js` y dibujos pixelados | RF-04, RF-06, RF-07, RR-01, RR-04 |
 | `cielo.js` | RF-12, RF-14, RF-16, RU-05 |
 | `fuegos.js` | RF-18, RU-04, RU-05 |
+| `sonido.js` | RF-24, RF-25, RF-26 |
 | GitHub Pages | RF-01, RR-02, RI-02 |
 | Pruebas y comprobaciones automáticas | RC-02, RA-04, RI-01 |
 | GitFlow y documentación | RC-04, RC-05, RC-06 |

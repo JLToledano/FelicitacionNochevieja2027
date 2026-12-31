@@ -5,8 +5,8 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-SRS |
-| Versión | 1.0 (aprobada) |
-| Fecha | 30 de diciembre de 2026 |
+| Versión | 1.2 |
+| Fecha | 31 de diciembre de 2026 |
 | Promotor | José Luis, «Pichu» |
 | Norma de referencia | ISO/IEC/IEEE 29148:2018 |
 
@@ -16,6 +16,8 @@
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en los requisitos |
+| 1.1 | 31/12/2026 | A petición del promotor, añade música y efectos de sonido (RF-24, RF-25 y RF-26) |
+| 1.2 | 31/12/2026 | A petición del promotor, abrevia el texto del obstáculo OB-6 |
 
 ## 1. Introducción
 
@@ -36,7 +38,6 @@ Quedan fuera de la versión 1.0.0:
 
 - mensajes o enlaces distintos para cada persona;
 - botón para responder a José Luis;
-- música y efectos de sonido;
 - registro de usuarios, puntuaciones guardadas y estadísticas de visitas;
 - aplicación instalable.
 
@@ -148,7 +149,7 @@ Convenciones de las tablas:
 | OB-3 | Café | Taza gigante humeante |
 | OB-4 | Trabajo | Torre de papeles y un portátil |
 | OB-5 | Actuación | Foco y máscaras de teatro |
-| OB-6 | Falta de apoyo a la Educación Pública | Muro de gran altura |
+| OB-6 | Falta de apoyo a la EP | Muro de gran altura |
 
 #### 3.1.3 Cielo y felicitación
 
@@ -171,6 +172,14 @@ Convenciones de las tablas:
 | RF-21 | Un único comando de Python debe generar todos los archivos de la página. | Obligatorio | D | P |
 | RF-22 | El promotor debe poder cambiar los textos, los obstáculos, el lugar y la fecha en un solo archivo de configuración. | Obligatorio | D | P |
 | RF-23 | Si la configuración no es válida, el generador debe detenerse e indicar qué campo hay que corregir. | Obligatorio | D | P |
+
+#### 3.1.5 Sonido
+
+| ID | Requisito | Prioridad | Origen | Verif. |
+|---|---|---|---|---|
+| RF-24 | La página debe tener una música de fondo suave, que empiece cuando el destinatario pulse un botón y nunca al abrir el enlace. | Obligatorio | P | P, D |
+| RF-25 | El salto, el choque y la recogida de una estrella deben tener cada uno su efecto de sonido. | Obligatorio | P | P, D |
+| RF-26 | El destinatario debe poder silenciar y reactivar el sonido durante el juego y en la pantalla final. | Obligatorio | D | P, D |
 
 ### 3.2 Requisitos de rendimiento
 
@@ -260,6 +269,7 @@ cuando se cumplan estas condiciones:
 | T5. Juego | RF-02 a RF-11, RR-03, RR-04, RU-01, RU-02 |
 | T6. Final | RF-12, RF-16 a RF-19, RU-03 a RU-06 |
 | T7. Vista previa | RF-20 |
+| Sonido, durante la T9 | RF-24, RF-25, RF-26 |
 | T9. Pruebas finales | RR-01, RR-02, RI-01, RA-01, RA-02, RA-03 y repaso de todos los anteriores |
 | T10. Publicación | RF-01, RI-02 |
 
