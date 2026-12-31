@@ -1,0 +1,73 @@
+{% macro boton_sonido() %}<button class="sonido" type="button" aria-label="Sonido" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="altavoz" d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="ondas" d="M15.5 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/>
+          <path class="silencio" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+        </svg>
+      </button>{% endmacro -%}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0b1030">
+  <title>{{ sitio.titulo }}</title>
+  <meta name="description" content="{{ sitio.descripcion }}">
+  <link rel="canonical" href="{{ sitio.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="{{ sitio.url }}">
+  <meta property="og:title" content="{{ sitio.titulo }}">
+  <meta property="og:description" content="{{ sitio.descripcion }}">
+  <meta property="og:image" content="{{ vista_previa.url }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="{{ vista_previa.ancho }}">
+  <meta property="og:image:height" content="{{ vista_previa.alto }}">
+  <meta property="og:image:alt" content="Pichu salta de noche bajo un {{ momento.year }} de estrellas">
+  <meta name="twitter:card" content="summary_large_image">
+  {# La licencia de las estrellas obliga a citar su procedencia. #}
+  <link rel="license" href="estaticos/creditos.txt">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estaticos/estilos.css">
+</head>
+<body>
+  <main>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <canvas id="lienzo" tabindex="-1" role="img" aria-label="{{ textos.instrucciones }}"></canvas>
+    <canvas id="cielo" aria-hidden="true"></canvas>
+    <canvas id="efectos" aria-hidden="true"></canvas>
+    <div id="controles">
+      {{ boton_sonido() }}
+      <button id="saltar-juego" type="button">Saltar juego</button>
+    </div>
+
+    <section class="pantalla" data-seccion="inicio">
+      <canvas id="retrato" class="retrato" role="img" aria-label="Pichu, con el pelo largo y rizado, gafas y ropa cómoda"></canvas>
+      <h1>{{ textos.inicio }}</h1>
+      <p>{{ textos.instrucciones }}</p>
+      <button id="jugar" class="principal" type="button">Jugar</button>
+    </section>
+
+    <section data-seccion="juego" hidden>
+      <p class="marcador"><span id="contador"></span></p>
+      <p id="frase" role="status"></p>
+    </section>
+
+    <section class="tarjeta" data-seccion="final" hidden>
+      <canvas class="retrato" aria-hidden="true"></canvas>
+      <p id="mensaje-final" class="mensaje" tabindex="-1">
+        {%- for frase in frases %}<span>{{ frase }}</span>{{ " " if not loop.last }}{% endfor -%}
+      </p>
+      {{ boton_sonido() }}
+      <button id="repetir" type="button">Volver a jugar</button>
+      <p class="lugar">
+        El cielo de {{ lugar.nombre }} a las {{ momento.strftime("%H:%M") }} del {{ momento.strftime("%d/%m/%Y") }}.
+      </p>
+    </section>
+  </main>
+  <script id="datos" type="application/json">{{ datos | tojson }}</script>
+  <script type="module" src="estaticos/principal.js"></script>
+</body>
+</html>

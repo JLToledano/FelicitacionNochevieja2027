@@ -1,0 +1,52 @@
+# Configuración de la felicitación.
+# Es el único archivo que hay que editar para cambiar su contenido.
+
+[sitio]
+titulo = "Salto a 2027"
+descripcion = "Ayuda a Pichu a llegar al año nuevo"
+url = "https://jltoledano.github.io/FelicitacionNochevieja2027/"
+
+[textos]
+inicio = "Ayuda a Pichu a llegar a 2027"
+instrucciones = "Toca la pantalla para saltar"
+mensaje_final = "Feliz año nuevo 2027. Por mantener todo en pie."
+
+[lugar]
+nombre = "Parla"
+latitud = 40.237
+longitud = -3.774
+
+[momento]
+# Incluye la diferencia con UTC: +01:00 es la hora peninsular en invierno.
+fecha = 2027-01-01T00:00:00+01:00
+
+# Los obstáculos aparecen en este orden y el último es el muro final.
+[[obstaculos]]
+texto = "Ensayo"
+dibujo = "libretos"
+frase = "¡Texto, por favor!"
+
+[[obstaculos]]
+texto = "Entreno"
+dibujo = "mancuerna"
+frase = "Mañana, agujetas"
+
+[[obstaculos]]
+texto = "Café"
+dibujo = "taza"
+frase = "Uno más y ya"
+
+[[obstaculos]]
+texto = "Trabajo"
+dibujo = "papeles"
+frase = "Esto podía ser un correo"
+
+[[obstaculos]]
+texto = "Actuación"
+dibujo = "mascaras"
+frase = "¡Mucha mierda!"
+
+[[obstaculos]]
+texto = "Falta de apoyo a la EP"
+dibujo = "muro"
+frase = "¡De aquí no nos mueve nadie!"
