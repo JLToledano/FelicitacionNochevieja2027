@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-IP |
-| Versión del documento | 1.0 |
+| Versión del documento | 1.1, con las comprobaciones posteriores a la publicación |
 | Versión probada | 1.0.0 |
 | Fecha | 31 de diciembre de 2026 |
 | Requisitos | [FN2027-SRS, versión 1.2](01-requisitos.md) |
@@ -62,7 +62,7 @@ completo. En toda la partida hubo una sola pausa visible, de 67 milisegundos.
 | RA-03 | Inspección. La dirección pública contiene además el usuario de GitHub, `jltoledano` | Correcto, con esa salvedad |
 | RA-04 | Cobertura del 98,67 % | Correcto |
 | RI-01 | Android con Chrome 159: correcto. No se han probado la versión anterior de Chrome ni Safari en un iPhone | **Parcial** |
-| RF-01, RI-02 | Solo pueden comprobarse con la página publicada | Pendiente |
+| RF-01, RI-02 | Partida completa en el enlace público con Chromium y WebKit; HTTPS obligatorio | Correcto |
 
 ## 5. Pendiente
 
