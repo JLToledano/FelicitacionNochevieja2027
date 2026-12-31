@@ -7,7 +7,7 @@
 | Identificador | FN2027-MU |
 | Versión | 1.1 |
 | Fecha | 31 de diciembre de 2026 |
-| Versión del programa | 1.0.0, en desarrollo |
+| Versión del programa | 1.0.0 |
 
 **Historial de cambios**
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación de José Luis, sin cambios en el contenido |
-| 1.1 | 31/12/2026 | Explica la música, los efectos y el botón de sonido |
+| 1.1 | 31/12/2026 | Explica el sonido y la publicación |
 
 Este manual tiene dos partes:
 
@@ -187,9 +187,10 @@ La página pública se crea a partir de la rama `master`. Un cambio llega a ella
 solo con la autorización expresa de José Luis, como explica la
 [forma de trabajo](../CONTRIBUTING.md).
 
-La dirección prevista es
-`https://jltoledano.github.io/FelicitacionNochevieja2027/`. Todavía no funciona:
-se activará en la tarea T10, y entonces se completará este apartado.
+Cuando `master` cambia, GitHub genera la página y la publica en
+<https://jltoledano.github.io/FelicitacionNochevieja2027/>. Suele tardar un par de
+minutos. El resultado se ve en la pestaña «Actions» del repositorio, en el
+proceso «Publicar».
 
 ### 2.7 Compartirla en WhatsApp
 
