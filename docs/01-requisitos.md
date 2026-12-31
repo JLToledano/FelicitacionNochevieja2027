@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Identificador | FN2027-SRS |
-| Versión | 1.1 |
+| Versión | 1.2 |
 | Fecha | 31 de diciembre de 2026 |
 | Promotor | José Luis, «Pichu» |
 | Norma de referencia | ISO/IEC/IEEE 29148:2018 |
@@ -17,6 +17,7 @@
 | 0.1 | 30/12/2026 | Primera redacción |
 | 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en los requisitos |
 | 1.1 | 31/12/2026 | A petición del promotor, añade música y efectos de sonido (RF-24, RF-25 y RF-26) |
+| 1.2 | 31/12/2026 | A petición del promotor, abrevia el texto del obstáculo OB-6 |
 
 ## 1. Introducción
 
@@ -148,7 +149,7 @@ Convenciones de las tablas:
 | OB-3 | Café | Taza gigante humeante |
 | OB-4 | Trabajo | Torre de papeles y un portátil |
 | OB-5 | Actuación | Foco y máscaras de teatro |
-| OB-6 | Falta de apoyo a la Educación Pública | Muro de gran altura |
+| OB-6 | Falta de apoyo a la EP | Muro de gran altura |
 
 #### 3.1.3 Cielo y felicitación
 

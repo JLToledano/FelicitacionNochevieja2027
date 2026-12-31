@@ -7,7 +7,7 @@
 | Identificador | FN2027-DAS |
 | Versión | 1.4 |
 | Fecha | 31 de diciembre de 2026 |
-| Requisitos de partida | [FN2027-SRS, versión 1.1](01-requisitos.md) |
+| Requisitos de partida | [FN2027-SRS, versión 1.2](01-requisitos.md) |
 | Norma de referencia | ISO/IEC/IEEE 42010:2022 |
 
 **Historial de cambios**

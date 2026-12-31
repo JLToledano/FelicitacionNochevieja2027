@@ -47,6 +47,6 @@ dibujo = "mascaras"
 frase = "¡Mucha mierda!"
 
 [[obstaculos]]
-texto = "Falta de apoyo a la Educación Pública"
+texto = "Falta de apoyo a la EP"
 dibujo = "muro"
 frase = "¡De aquí no nos mueve nadie!"
