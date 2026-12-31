@@ -1,0 +1,13 @@
+Felicitación de Nochevieja 2027
+
+Posiciones y brillo de las estrellas: HYG Database 4.0, de David Nash
+(Astronomy Nexus)
+https://github.com/astronexus/HYG-Database
+
+Licencia: Creative Commons Atribución-CompartirIgual 4.0 Internacional
+(CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Cambios: se han seleccionado las estrellas más brillantes y se ha calculado
+su posición en el cielo del lugar y la hora de la felicitación. Esos datos,
+incluidos en la página, se distribuyen con la misma licencia.

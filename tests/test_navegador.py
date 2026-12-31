@@ -24,6 +24,7 @@ RELOJ = """
 let ahora = 0;
 let siguiente = null;
 window.requestAnimationFrame = (tarea) => { siguiente = tarea; return 1; };
+window.leerReloj = () => ahora;
 window.adelantar = (milisegundos) => {
   for (const fin = ahora + milisegundos; ahora < fin; ahora += 1000 / 60) {
     const tarea = siguiente;
@@ -489,7 +490,7 @@ def test_contraste_de_los_textos(pagina):
               (canal, i) => canal * alfa + detras[i] * (1 - alfa),
             );
           };
-          const textos = "h1, p, button, .creditos a";
+          const textos = "h1, p, button";
           document.body.style.background = "#ffffff";
           return [...document.querySelectorAll(textos)].map((uno) => {
             const claro = luz(leer(getComputedStyle(uno).color).slice(0, 3));
@@ -502,3 +503,126 @@ def test_contraste_de_los_textos(pagina):
 
     assert len(contrastes) >= 9
     assert [uno for uno in contrastes if uno[1] < 4.5] == []
+
+
+# Sintetizador de mentira que anota cada nota en vez de tocarla.
+SINTETIZADOR = """
+window.notas = [];
+window.volumenes = [];
+const parametro = (alCambiar) => ({
+  value: 0,
+  setValueAtTime(valor) { alCambiar?.(valor); },
+  linearRampToValueAtTime() {},
+  exponentialRampToValueAtTime() {},
+  setTargetAtTime(valor) { window.volumenes.push(valor); },
+});
+window.AudioContext = window.webkitAudioContext = class {
+  state = "suspended";
+  destination = {};
+  get currentTime() { return leerReloj() / 1000; }
+  async resume() { this.state = "running"; }
+  async suspend() { this.state = "suspended"; }
+  createGain() { return { gain: parametro(), connect: (otro) => otro }; }
+  createOscillator() {
+    const nota = {};
+    return {
+      set type(valor) { nota.onda = valor; },
+      frequency: parametro((tono) => { nota.tono = tono; }),
+      connect: (otro) => otro,
+      start: (inicio) => window.notas.push({ ...nota, inicio }),
+      stop() {},
+    };
+  }
+};
+"""
+
+
+@pytest.fixture
+def pagina_sonora(pagina):
+    """Abrir la página con el sintetizador que anota las notas."""
+    pagina.add_init_script(SINTETIZADOR)
+    pagina.reload()
+    pagina.wait_for_selector("body[data-estado='inicio']")
+    return pagina
+
+
+def _contar(pagina, condicion):
+    return pagina.evaluate(f"notas.filter((nota) => {condicion}).length")
+
+
+def test_la_musica_empieza_al_pulsar_un_boton(pagina_sonora):
+    """Nada suena al abrir; tras «Jugar» hay música (RF-24)."""
+    _adelantar(pagina_sonora, 2000)
+    assert _contar(pagina_sonora, "true") == 0
+
+    pagina_sonora.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina_sonora, 2000)
+
+    assert _contar(pagina_sonora, "nota.onda === 'triangle'") > 5
+
+
+def test_efectos_de_sonido(pagina_sonora):
+    """Suenan el salto, la estrella y el choque (RF-25)."""
+    salto = "nota.onda === 'square'"
+    choque = "nota.onda === 'sawtooth'"
+    estrella = "nota.tono === 988"
+    pagina_sonora.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina_sonora, PRIMER_SALTO)
+    assert _contar(pagina_sonora, f"{salto} || {choque} || {estrella}") == 0
+
+    pagina_sonora.keyboard.press("Space")
+    _adelantar(pagina_sonora, 1000)
+    assert _contar(pagina_sonora, salto) == 1
+    assert _contar(pagina_sonora, estrella) == 3
+    assert _contar(pagina_sonora, choque) == 0
+
+    # Sin más saltos, choca con los cinco obstáculos restantes.
+    _adelantar(pagina_sonora, 45_000)
+    assert _contar(pagina_sonora, choque) == 5
+
+
+def test_silenciar(pagina_sonora):
+    """Los dos botones silencian y siempre coinciden (RF-26)."""
+    pagina_sonora.get_by_role("button", name="Jugar").click()
+    boton = pagina_sonora.get_by_role("button", name="Sonido")
+    boton.click()
+    expect(boton).to_have_attribute("aria-pressed", "false")
+    assert pagina_sonora.evaluate("volumenes.at(-1)") == 0
+
+    # El teclado sigue sirviendo para saltar, no para el botón.
+    expect(pagina_sonora.locator("#lienzo")).to_be_focused()
+
+    pagina_sonora.get_by_role("button", name="Saltar juego").click()
+    _adelantar(pagina_sonora, 3000)
+    expect(boton).to_have_count(1)
+    expect(boton).to_have_attribute("aria-pressed", "false")
+    boton.click()
+    expect(boton).to_have_attribute("aria-pressed", "true")
+    assert pagina_sonora.evaluate("volumenes.at(-1)") > 0
+
+
+def test_sin_sintetizador_tambien_se_juega(pagina):
+    """Un navegador sin sonido llega igualmente al mensaje."""
+    pagina.add_init_script(
+        "window.AudioContext = window.webkitAudioContext = undefined;"
+    )
+    pagina.reload()
+    pagina.wait_for_selector("body[data-estado='inicio']")
+    pagina.get_by_role("button", name="Sonido").click()
+    pagina.get_by_role("button", name="Jugar").click()
+    _adelantar(pagina, 50_000)
+
+    expect(pagina.locator("#mensaje-final")).to_be_visible()
+
+
+def test_los_controles_no_se_tapan(pagina):
+    """El marcador más largo cabe junto a los botones a 360 píxeles."""
+    pagina.get_by_role("button", name="Jugar").click()
+    pagina.evaluate(
+        "document.getElementById('contador').textContent = '27 / 27'"
+    )
+
+    marcador = pagina.locator(".marcador").bounding_box()
+    controles = pagina.locator("#controles").bounding_box()
+    assert marcador["x"] + marcador["width"] + 4 <= controles["x"]
+    assert controles["x"] + controles["width"] <= MOVIL["width"]

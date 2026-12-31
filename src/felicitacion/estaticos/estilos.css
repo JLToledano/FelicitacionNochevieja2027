@@ -115,11 +115,42 @@ button.principal:hover {
   background: #ffe08a;
 }
 
-#saltar-juego {
+#controles {
+  display: flex;
+  gap: 0.5rem;
   position: fixed;
   right: calc(0.75rem + env(safe-area-inset-right));
   top: calc(0.75rem + env(safe-area-inset-top));
   z-index: 1;
+}
+
+#controles[hidden] {
+  display: none;
+}
+
+.sonido {
+  background: #0b1030;
+  flex: none;
+  line-height: 0;
+  padding: 0;
+  width: 48px;
+}
+
+.sonido svg {
+  fill: none;
+  height: 28px;
+  stroke: currentcolor;
+  stroke-width: 2;
+  width: 28px;
+}
+
+.sonido .altavoz {
+  fill: currentcolor;
+}
+
+.sonido[aria-pressed="true"] .silencio,
+.sonido[aria-pressed="false"] .ondas {
+  display: none;
 }
 
 .marcador {
@@ -202,14 +233,16 @@ button.principal:hover {
   text-wrap: balance;
 }
 
-.creditos {
+.tarjeta .sonido {
+  bottom: calc(100% + 0.75rem);
+  position: absolute;
+  right: 0;
+}
+
+.lugar {
   color: #c3cbee;
   font-size: 0.75rem;
   line-height: 1.4;
-}
-
-.creditos a {
-  color: inherit;
 }
 
 @keyframes aparecer {

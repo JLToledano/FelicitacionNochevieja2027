@@ -127,13 +127,21 @@ def test_error_de_configuracion_en_la_consola(tmp_path, capsys):
     assert not destino.exists()
 
 
-def test_la_pagina_cita_el_catalogo(ruta_configuracion):
+def test_la_pagina_cita_el_catalogo(ruta_configuracion, tmp_path):
     """La licencia de las estrellas exige citar su procedencia."""
-    html = generador.crear_html(cargar(ruta_configuracion))
+    destino = tmp_path / "dist"
+    generador.generar(cargar(ruta_configuracion), destino)
+    html = (destino / "index.html").read_text(encoding="utf-8")
+    creditos = (destino / "estaticos" / "creditos.txt").read_text(
+        encoding="utf-8"
+    )
 
-    assert "HYG Database" in html
-    assert "CC BY-SA 4.0" in html
-    assert "El cielo de Parla a las 00:00 del 01/01/2027" in html
+    assert '<link rel="license" href="estaticos/creditos.txt">' in html
+    assert "https://github.com/astronexus/HYG-Database" in creditos
+    assert "https://creativecommons.org/licenses/by-sa/4.0/" in creditos
+    # Junto al mensaje solo se cita el lugar y la hora.
+    assert "HYG" not in html
+    assert "El cielo de Parla a las 00:00 del 01/01/2027." in html
 
 
 def test_la_pagina_pesa_menos_de_un_megabyte(ruta_configuracion, tmp_path):
