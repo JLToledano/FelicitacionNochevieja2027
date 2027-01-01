@@ -14,18 +14,18 @@
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 30/12/2026 | Primera redacción |
-| 1.0 | 30/12/2026 | Aprobación de José Luis, sin cambios en el contenido |
+| 1.0 | 30/12/2026 | Aprobación del promotor, sin cambios en el contenido |
 | 1.1 | 31/12/2026 | Explica el sonido y la publicación |
 
 Este manual tiene dos partes:
 
 - **[Parte 1](#parte-1-abrir-la-felicitación):** para quien recibe el enlace.
-- **[Parte 2](#parte-2-cambiar-y-compartir-la-felicitación):** para José Luis o
+- **[Parte 2](#parte-2-cambiar-y-compartir-la-felicitación):** para el promotor o
   quien quiera cambiar la felicitación y compartirla.
 
 ## Parte 1. Abrir la felicitación
 
-### 1.1 Qué hace falta
+### 1.1 ¿Qué hace falta?
 
 Un móvil, una tableta o un ordenador con conexión a internet y el navegador
 actualizado. No hay que instalar nada, registrarse ni dar ningún dato.
@@ -40,7 +40,7 @@ actualizado. No hay que instalar nada, registrarse ni dar ningún dato.
 3. **Final.** Pichu sale volando, el cielo de Parla ocupa la pantalla y aparece
    la felicitación.
 
-Todo dura menos de un minuto.
+Todo el flujo dura menos de un minuto.
 
 ### 1.3 Cómo se salta
 
@@ -184,7 +184,7 @@ Si algo está mal, la página anterior se conserva y se indica qué hay que corr
 ### 2.6 Publicar los cambios
 
 La página pública se crea a partir de la rama `master`. Un cambio llega a ella
-solo con la autorización expresa de José Luis, como explica la
+solo con la autorización expresa del promotor, como explica la
 [forma de trabajo](../CONTRIBUTING.md).
 
 Cuando `master` cambia, GitHub genera la página y la publica en

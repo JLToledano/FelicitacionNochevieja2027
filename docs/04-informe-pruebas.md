@@ -13,7 +13,7 @@
 ## 1. Resultado
 
 La versión 1.0.0 supera todas las comprobaciones realizadas. **No se ha probado
-en un iPhone real.** José Luis lo sabe y ha autorizado la publicación el 31 de
+en un iPhone real.** El promotor lo sabe y ha autorizado la publicación el 31 de
 diciembre de 2026 con esa prueba pendiente.
 
 ## 2. Medios utilizados
@@ -26,7 +26,7 @@ diciembre de 2026 con esa prueba pendiente.
 
 ## 3. Resultados en el Android
 
-José Luis hizo dos recorridos: uno con «Saltar juego», antes de añadir el sonido,
+El promotor hizo dos recorridos: uno con «Saltar juego», antes de añadir el sonido,
 y una partida completa con la versión que lo incluye.
 
 | Pantalla | Imágenes por segundo |
