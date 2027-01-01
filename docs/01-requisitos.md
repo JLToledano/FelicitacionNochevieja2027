@@ -31,15 +31,14 @@ la norma ISO/IEC/IEEE 29148:2018 al tamaño del proyecto.
 ### 1.2 Alcance
 
 El producto es una página web para el móvil que se comparte con un único enlace
-en grupos de WhatsApp. Quien la abre juega una partida corta con Pichu, llega al
+en grupos de WhatsApp. Quien la abre juega una partida corta con el personaje Pichu, llega al
 cielo de Parla en la medianoche del 1 de enero de 2027 y recibe la felicitación.
 
 Quedan fuera de la versión 1.0.0:
 
-- mensajes o enlaces distintos para cada persona;
-- botón para responder a José Luis;
-- registro de usuarios, puntuaciones guardadas y estadísticas de visitas;
-- aplicación instalable.
+- Mensajes o enlaces distintos para cada persona.
+- Botón para responder a José Luis «Pichu».
+- Registro de usuarios, puntuaciones guardadas y estadísticas de visitas.
 
 ### 1.3 Perspectiva del producto
 
@@ -75,8 +74,8 @@ flowchart LR
 
 | Usuario | Características | Necesidad |
 |---|---|---|
-| Destinatario | Miembro de un grupo de WhatsApp, de cualquier edad y sin experiencia previa en juegos | Entender la felicitación y llegar al final sin ayuda |
-| Promotor | José Luis, con conocimientos de Python | Cambiar textos, generar la página y publicarla |
+| Destinatario | Miembro de un grupo de WhatsApp, de cualquier edad y sin experiencia previa en juegos móviles | Entender la felicitación y llegar al final sin ayuda |
+| Promotor | José Luis Toledano, Ingeniero Software| |
 
 ### 1.6 Limitaciones
 
@@ -246,7 +245,7 @@ cuando se cumplan estas condiciones:
    la vista previa real en WhatsApp, que solo pueden comprobarse tras publicar.
 2. Se ha completado el recorrido jugando, sin saltar ningún obstáculo y usando
    «Saltar juego».
-3. José Luis ha probado la felicitación y ha dado su conformidad.
+3. El promotor ha probado la felicitación y ha dado su conformidad.
 
 ### 4.2 Comprobaciones específicas
 
@@ -277,4 +276,4 @@ cuando se cumplan estas condiciones:
 
 | Nombre | Función | Decisión | Fecha |
 |---|---|---|---|
-| José Luis | Promotor | Aprobado | 30/12/2026 |
+| José Luis | Promotor | Aprobado | 01/01/2027 |

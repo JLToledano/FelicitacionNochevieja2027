@@ -1,0 +1,224 @@
+{
+  ".github/workflows/comprobaciones.yml": {
+    "mtime": 1798831621.2620256,
+    "seen": 1798837246.3003101,
+    "ast_hash": "00989e231145f3148570053d2b76ad71",
+    "semantic_hash": "00989e231145f3148570053d2b76ad71"
+  },
+  ".github/workflows/publicar.yml": {
+    "mtime": 1798831621.2620256,
+    "seen": 1798837246.3003159,
+    "ast_hash": "9c3d078b966f60e890e893d0b4a68a37",
+    "semantic_hash": "9c3d078b966f60e890e893d0b4a68a37"
+  },
+  "herramientas/preparar_estrellas.py": {
+    "mtime": 1798831621.2695236,
+    "seen": 1798837246.3003185,
+    "ast_hash": "3cdc7c7f0c167de39dabf8314e49ba84",
+    "semantic_hash": "3cdc7c7f0c167de39dabf8314e49ba84"
+  },
+  "pyproject.toml": {
+    "mtime": 1798836359.1895728,
+    "seen": 1798837246.3003194,
+    "ast_hash": "8a17f36d8e6753ec47ffe3ad93fee8b3",
+    "semantic_hash": "8a17f36d8e6753ec47ffe3ad93fee8b3"
+  },
+  "src/felicitacion/__init__.py": {
+    "mtime": 1798831621.2806163,
+    "seen": 1798837246.3003206,
+    "ast_hash": "f2cf5235c9202258ce3eaa9884ebcfbe",
+    "semantic_hash": "f2cf5235c9202258ce3eaa9884ebcfbe"
+  },
+  "src/felicitacion/__main__.py": {
+    "mtime": 1798831621.2806163,
+    "seen": 1798837246.3003213,
+    "ast_hash": "876195064cb6ac166646eb902b3fdc02",
+    "semantic_hash": "876195064cb6ac166646eb902b3fdc02"
+  },
+  "src/felicitacion/cielo.py": {
+    "mtime": 1798831621.2806163,
+    "seen": 1798837246.3003225,
+    "ast_hash": "d00b0b19310057ae3c339a7fc7401235",
+    "semantic_hash": "d00b0b19310057ae3c339a7fc7401235"
+  },
+  "src/felicitacion/configuracion.py": {
+    "mtime": 1798831621.2806163,
+    "seen": 1798837246.3003232,
+    "ast_hash": "642794a20813695113317cbb88ebcf20",
+    "semantic_hash": "642794a20813695113317cbb88ebcf20"
+  },
+  "src/felicitacion/datos/dibujos.json": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003242,
+    "ast_hash": "89e8e33cd8bc2c517a3a74eb35a54649",
+    "semantic_hash": "89e8e33cd8bc2c517a3a74eb35a54649"
+  },
+  "src/felicitacion/estaticos/cielo.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.300325,
+    "ast_hash": "96da777ca744e46667e02537d15ff50e",
+    "semantic_hash": "96da777ca744e46667e02537d15ff50e"
+  },
+  "src/felicitacion/estaticos/dibujo.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003259,
+    "ast_hash": "bfb1cd69e6046bfc01bc35a5484700ef",
+    "semantic_hash": "bfb1cd69e6046bfc01bc35a5484700ef"
+  },
+  "src/felicitacion/estaticos/estilos.css": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003266,
+    "ast_hash": "7490834a82ed82915b6f379e72a0a33c",
+    "semantic_hash": "7490834a82ed82915b6f379e72a0a33c"
+  },
+  "src/felicitacion/estaticos/fuegos.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003278,
+    "ast_hash": "643d47ea306a282492710dd93767b8a6",
+    "semantic_hash": "643d47ea306a282492710dd93767b8a6"
+  },
+  "src/felicitacion/estaticos/partida.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003283,
+    "ast_hash": "6c73b792a1f0bbb1b6960c2bf415d07d",
+    "semantic_hash": "6c73b792a1f0bbb1b6960c2bf415d07d"
+  },
+  "src/felicitacion/estaticos/principal.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.300329,
+    "ast_hash": "823809b7116962b359cf76ea81adf3c3",
+    "semantic_hash": "823809b7116962b359cf76ea81adf3c3"
+  },
+  "src/felicitacion/estaticos/sonido.js": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.3003294,
+    "ast_hash": "39ba984f5acb9643b828053c75246f82",
+    "semantic_hash": "39ba984f5acb9643b828053c75246f82"
+  },
+  "src/felicitacion/generador.py": {
+    "mtime": 1798831621.2963152,
+    "seen": 1798837246.3003304,
+    "ast_hash": "03281f1b83f9a3f4db0b0f7e1697866d",
+    "semantic_hash": "03281f1b83f9a3f4db0b0f7e1697866d"
+  },
+  "src/felicitacion/vista_previa.py": {
+    "mtime": 1798831621.2963152,
+    "seen": 1798837246.3003314,
+    "ast_hash": "ac62ea7a618c895a51abf56d4e728ade",
+    "semantic_hash": "ac62ea7a618c895a51abf56d4e728ade"
+  },
+  "tests/conftest.py": {
+    "mtime": 1798831621.2963152,
+    "seen": 1798837246.300332,
+    "ast_hash": "9fa3169945a7266e020672bb5c15b7dd",
+    "semantic_hash": "9fa3169945a7266e020672bb5c15b7dd"
+  },
+  "tests/datos/usno_parla_2027.json": {
+    "mtime": 1798831621.2963152,
+    "seen": 1798837246.3003328,
+    "ast_hash": "c6597b93d10b6fafb538c86ff0ece60e",
+    "semantic_hash": "c6597b93d10b6fafb538c86ff0ece60e"
+  },
+  "tests/test_cielo.py": {
+    "mtime": 1798831621.301453,
+    "seen": 1798837246.3003335,
+    "ast_hash": "6dd6d56dfdf1c790149d6cfd8ee2d663",
+    "semantic_hash": "6dd6d56dfdf1c790149d6cfd8ee2d663"
+  },
+  "tests/test_configuracion.py": {
+    "mtime": 1798831621.303894,
+    "seen": 1798837246.300334,
+    "ast_hash": "f9b951f5a7bf3675c12635569065da37",
+    "semantic_hash": "f9b951f5a7bf3675c12635569065da37"
+  },
+  "tests/test_dibujos.py": {
+    "mtime": 1798831621.303894,
+    "seen": 1798837246.3003352,
+    "ast_hash": "6bf7996cddbfc73ae6fdfb8c47d7730e",
+    "semantic_hash": "6bf7996cddbfc73ae6fdfb8c47d7730e"
+  },
+  "tests/test_generador.py": {
+    "mtime": 1798831621.303894,
+    "seen": 1798837246.300336,
+    "ast_hash": "9387d338e9d5537ef879228f524ec83f",
+    "semantic_hash": "9387d338e9d5537ef879228f524ec83f"
+  },
+  "tests/test_navegador.py": {
+    "mtime": 1798831621.303894,
+    "seen": 1798837246.3003366,
+    "ast_hash": "7fbd903832c13d8871377a33edff686d",
+    "semantic_hash": "7fbd903832c13d8871377a33edff686d"
+  },
+  "tests/test_vista_previa.py": {
+    "mtime": 1798831621.303894,
+    "seen": 1798837246.3003373,
+    "ast_hash": "f64cd4430fbf4be69ac060cac9a361d6",
+    "semantic_hash": "f64cd4430fbf4be69ac060cac9a361d6"
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1798833784.2108786,
+    "seen": 1798837246.3003383,
+    "ast_hash": "a829f24e39b85e8dfd92c0c11c7cc7bc",
+    "semantic_hash": "a829f24e39b85e8dfd92c0c11c7cc7bc"
+  },
+  "README.md": {
+    "mtime": 1798831621.2649577,
+    "seen": 1798837246.3003387,
+    "ast_hash": "0eda076f63c81f1f3b263d8d903b7910",
+    "semantic_hash": "0eda076f63c81f1f3b263d8d903b7910"
+  },
+  "docs/01-requisitos.md": {
+    "mtime": 1798834420.7503784,
+    "seen": 1798837246.3003395,
+    "ast_hash": "915cafb6586934f132f1203125cc5024",
+    "semantic_hash": "915cafb6586934f132f1203125cc5024"
+  },
+  "docs/02-arquitectura.md": {
+    "mtime": 1798835817.9757333,
+    "seen": 1798837246.3003402,
+    "ast_hash": "0d3f8b7f6274fdbf8af3b3aa65a03cb3",
+    "semantic_hash": "0d3f8b7f6274fdbf8af3b3aa65a03cb3"
+  },
+  "docs/03-manual-usuario.md": {
+    "mtime": 1798835524.9488862,
+    "seen": 1798837246.3003407,
+    "ast_hash": "9252f95c7541c4928696e1011c9c3b09",
+    "semantic_hash": "9252f95c7541c4928696e1011c9c3b09"
+  },
+  "docs/04-informe-pruebas.md": {
+    "mtime": 1798834532.8464744,
+    "seen": 1798837246.3003416,
+    "ast_hash": "cb75ab500bb315e8177b25a012906360",
+    "semantic_hash": "cb75ab500bb315e8177b25a012906360"
+  },
+  "src/felicitacion/datos/LICENCIA-ESTRELLAS.md": {
+    "mtime": 1798831621.2847462,
+    "seen": 1798837246.3003423,
+    "ast_hash": "8a872ea375d325c400189c0fc1031978",
+    "semantic_hash": "8a872ea375d325c400189c0fc1031978"
+  },
+  "src/felicitacion/estaticos/creditos.txt": {
+    "mtime": 1798831621.2860196,
+    "seen": 1798837246.300343,
+    "ast_hash": "099191b26fbaff8e10fab020cd6795a6",
+    "semantic_hash": "099191b26fbaff8e10fab020cd6795a6"
+  },
+  "src/felicitacion/plantillas/index.html.j2": {
+    "mtime": 1798831621.2963152,
+    "seen": 1798837246.3003438,
+    "ast_hash": "d3dbffd56e7f30ac264ffa7ff17eed03",
+    "semantic_hash": "d3dbffd56e7f30ac264ffa7ff17eed03"
+  },
+  "docs/imagenes/pantallas.png": {
+    "mtime": 1798831621.2695236,
+    "seen": 1798837246.3003445,
+    "ast_hash": "d49fbdbf592812624291d1b4a1785494",
+    "semantic_hash": "d49fbdbf592812624291d1b4a1785494"
+  },
+  "docs/imagenes/vista-previa.png": {
+    "mtime": 1798831621.2695236,
+    "seen": 1798837246.3003452,
+    "ast_hash": "39e5cc3a4154bd78c316bcb59551917e",
+    "semantic_hash": "39e5cc3a4154bd78c316bcb59551917e"
+  }
+}
